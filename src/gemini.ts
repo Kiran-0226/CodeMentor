@@ -177,13 +177,13 @@ async function describeApiError(response: Response): Promise<string> {
 	}
 	const detail = message.toLowerCase();
 	if (/api.?key|credential/.test(detail) && /(invalid|not valid|expired|revoked|missing)/.test(detail)) {
-		return 'Gemini did not accept this API key. Run “CodeMentor: Set Gemini API Key” and enter a valid Gemini API key.';
+		return 'Gemini did not accept the configured API key. Check CODEMENTOR_GEMINI_API_KEY in the project .env file.';
 	}
 	if (response.status === 400) {
 		return 'Gemini rejected the request. Check that the model ID in CodeMentor settings is available to your API key.';
 	}
 	if (response.status === 401) {
-		return 'Gemini did not accept this API key. Run “CodeMentor: Set Gemini API Key” and enter a valid Gemini API key.';
+		return 'Gemini did not accept the configured API key. Check CODEMENTOR_GEMINI_API_KEY in the project .env file.';
 	}
 	if (response.status === 403) {
 		return 'Gemini denied access. Check the API key restrictions and confirm the Gemini API is enabled for its project.';
@@ -192,7 +192,10 @@ async function describeApiError(response: Response): Promise<string> {
 		return 'Gemini could not find this model. Check the model ID in CodeMentor settings.';
 	}
 	if (response.status === 429) {
-		return 'Gemini rate limit or quota reached. Check your Google AI Studio quota, then try again.';
+		const diagnostic = message.replace(/\s+/g, ' ').trim().slice(0, 500);
+		return diagnostic
+			? `Gemini rate limit or quota reached (HTTP 429): ${diagnostic} Check the usage and rate limits for the Google AI Studio project that owns this API key.`
+			: 'Gemini rate limit or quota reached (HTTP 429). Check the usage and rate limits for the Google AI Studio project that owns this API key.';
 	}
 	if (response.status >= 500) return 'Gemini is temporarily unavailable. Wait a moment and try again.';
 	return `Gemini request failed with HTTP ${response.status}.`;

@@ -1,9 +1,9 @@
 {
-  "name": "codementor",
-  "displayName": "CodeMentor",
+  "name": "code-notebook-ai",
+  "displayName": "Code Notebook AI",
   "description": "Understand your code and explore better alternatives with Gemini.",
   "version": "0.0.1",
-  "publisher": "kiran0226",
+  "publisher": "KIRANGOWDAD",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -12,8 +12,6 @@
   ],
   "activationEvents": [
     "onCommand:codementor.analyzeSelection",
-    "onCommand:codementor.setGeminiApiKey",
-    "onCommand:codementor.clearGeminiApiKey",
     "onCommand:codementor.toggleLiveAnalysis",
     "onCommand:codementor.setLearningLevel"
   ],
@@ -31,14 +29,6 @@
       {
         "command": "codementor.analyzeSelection",
         "title": "CodeMentor: Explain and Improve Selection"
-      },
-      {
-        "command": "codementor.setGeminiApiKey",
-        "title": "CodeMentor: Set Gemini API Key"
-      },
-      {
-        "command": "codementor.clearGeminiApiKey",
-        "title": "CodeMentor: Clear Gemini API Key"
       },
       {
         "command": "codementor.toggleLiveAnalysis",
@@ -63,30 +53,38 @@
       "properties": {
         "codementor.analysisMode": {
           "type": "string",
-          "enum": ["both", "explain", "improve"],
+          "enum": [
+            "both",
+            "explain",
+            "improve"
+          ],
           "default": "both",
           "description": "Choose whether CodeMentor explains code, suggests improvements, or does both."
         },
         "codementor.geminiModel": {
           "type": "string",
-          "default": "gemini-3.5-flash",
+          "default": "gemini-4-hydrogen",
           "description": "Gemini model used for code analysis."
         },
         "codementor.fallbackGeminiModel": {
           "type": "string",
           "default": "gemini-3.6-flash",
           "description": "Model to try if the primary Gemini model returns a temporary server error. Set this to an empty string to disable fallback."
-      },
-      "codementor.liveAnalysis": {
-        "type": "boolean",
-        "default": false,
-        "description": "Automatically re-analyze the selected code after you edit it. Only the selected code is sent to Gemini."
-      },
-      "codementor.learningLevel": {
-        "type": "string",
-        "enum": ["beginner", "intermediate", "advanced"],
-        "default": "beginner",
-        "description": "Adjust explanations and suggestions for your programming experience level."
+        },
+        "codementor.liveAnalysis": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically re-analyze the selected code after you edit it. Only the selected code is sent to Gemini."
+        },
+        "codementor.learningLevel": {
+          "type": "string",
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "default": "beginner",
+          "description": "Adjust explanations and suggestions for your programming experience level."
         }
       }
     }
@@ -112,5 +110,11 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Kiran-0226/CodeMentor.git"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "allowScripts": {
+    "@vscode/vsce-sign@2.1.0": true
   }
 }

@@ -1,3 +1,4 @@
 {
-  "codementor.geminiModel": "gemini-3.5-flash"
+  "codementor.geminiModel": "gemini-4-hydrogen",
+  "workbench.startupEditor": "newUntitledFile"
 }

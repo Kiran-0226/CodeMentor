@@ -2,9 +2,12 @@
 .github/**
 .vscode/**
 src/**
-node_modules/**
 .vscode-test/**
 out/**/*.map
 tsconfig.json
 .gitignore
 .vscodeignore
+.env
+.env.*
+!.env.example
+debug.log

@@ -1,14 +1,18 @@
 ﻿import * as vscode from 'vscode';
+import * as path from 'path';
+import * as dotenv from 'dotenv';
 import { analyzeCode, LearningLevel } from './gemini';
 import { showAnalysis } from './analysisPanel';
 import { getLanguageProfile } from './languages/registry';
 
-const API_KEY_SECRET = 'codementor.geminiApiKey';
 const MAX_CODE_LENGTH = 30_000;
+let analysisInProgress = false;
 
 export function activate(context: vscode.ExtensionContext): void {
+	dotenv.config({ path: path.join(context.extensionPath, '.env'), override: true, quiet: true });
 	const output = vscode.window.createOutputChannel('CodeMentor');
 	const analyzeStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
+	analyzeStatus.command = 'codementor.analyzeSelection';
 	context.subscriptions.push(output, analyzeStatus);
 	let liveTimer: ReturnType<typeof setTimeout> | undefined;
 	let liveRequestRunning = false;
@@ -42,22 +46,6 @@ export function activate(context: vscode.ExtensionContext): void {
 	);
 
 	context.subscriptions.push(
-		vscode.commands.registerCommand('codementor.setGeminiApiKey', async () => {
-			const key = await vscode.window.showInputBox({
-				prompt: 'Enter your Google AI Studio Gemini API key',
-				placeHolder: 'AIza…',
-				password: true,
-				ignoreFocusOut: true,
-				validateInput: value => value.trim() ? undefined : 'Enter an API key.'
-			});
-			if (key === undefined) return;
-			await context.secrets.store(API_KEY_SECRET, key.trim());
-			void vscode.window.showInformationMessage('Gemini API key saved securely in VS Code.');
-		}),
-		vscode.commands.registerCommand('codementor.clearGeminiApiKey', async () => {
-			await context.secrets.delete(API_KEY_SECRET);
-			void vscode.window.showInformationMessage('Gemini API key removed from VS Code.');
-		}),
 		vscode.commands.registerCommand('codementor.toggleLiveAnalysis', async () => {
 			const config = vscode.workspace.getConfiguration('codementor');
 			const enabled = !config.get<boolean>('liveAnalysis', false);
@@ -113,22 +101,23 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		if (!live) void vscode.window.showWarningMessage(`The selection is too large. Select no more than ${MAX_CODE_LENGTH.toLocaleString()} characters.`);
 		return;
 	}
+	if (analysisInProgress) {
+		if (!live) void vscode.window.showInformationMessage('CodeMentor is already analyzing a selection. Wait for it to finish before starting another analysis.');
+		return;
+	}
 
-	let apiKey = await context.secrets.get(API_KEY_SECRET);
+	const apiKey = process.env.CODEMENTOR_GEMINI_API_KEY?.trim();
 	if (!apiKey) {
-		if (live) return;
-		const action = 'Set API Key';
-		const choice = await vscode.window.showWarningMessage('Add a Gemini API key to analyze code.', action);
-		if (choice !== action) return;
-		await vscode.commands.executeCommand('codementor.setGeminiApiKey');
-		apiKey = await context.secrets.get(API_KEY_SECRET);
-		if (!apiKey) return;
+		const message = 'CodeMentor is not configured. Set CODEMENTOR_GEMINI_API_KEY in the project .env file, then restart the Extension Development Host.';
+		if (live) output.appendLine(message);
+		else void vscode.window.showErrorMessage(message);
+		return;
 	}
 
 	const settings = vscode.workspace.getConfiguration('codementor');
 	const mode = settings.get<'both' | 'explain' | 'improve'>('analysisMode', 'both');
 	const learningLevel = settings.get<LearningLevel>('learningLevel', 'beginner');
-	const model = settings.get<string>('geminiModel', 'gemini-3.5-flash');
+	const model = settings.get<string>('geminiModel', 'gemini-4-hydrogen');
 	const fallbackModel = settings.get<string>('fallbackGeminiModel', 'gemini-3.6-flash');
 	const languageId = editor.document.languageId;
 	const language = getLanguageProfile(languageId).name;
@@ -141,6 +130,7 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		&& editor.document.getText(editor.selection) === code
 	);
 
+	analysisInProgress = true;
 	try {
 		const run = (progress?: vscode.Progress<{ message?: string }>) => analyzeCode({
 			apiKey: apiKey!, model, fallbackModel, mode, learningLevel, language: languageId, code,
@@ -176,6 +166,8 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
 		if (live) output.appendLine(`Live analysis failed: ${message}`);
 		else void vscode.window.showErrorMessage(`CodeMentor: ${message}`);
+	} finally {
+		analysisInProgress = false;
 	}
 }
 
