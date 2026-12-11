@@ -57,11 +57,11 @@ npm run compile
 npm run package
 ```
 
-The package command creates a `.vsix` file. Install it in VS Code with **Extensions: Install from VSIX...** or `code --install-extension code-notebook-ai-0.0.1.vsix`.
+The package command creates a `.vsix` file. Install it in VS Code with **Extensions: Install from VSIX...** or `code --install-extension codexa-ai-0.0.1.vsix`.
 
 ## GitHub and Marketplace
 
-The source code is hosted at [github.com/Kiran-0226/CodeMentor](https://github.com/Kiran-0226/CodeMentor). Download the current [Codexa AI VSIX](https://github.com/Kiran-0226/CodeMentor/raw/refs/heads/main/code-notebook-ai-0.0.1.vsix) to install it directly. To build a new version, run `npm run package`; upload the generated `.vsix` through the Visual Studio Marketplace publisher portal or commit it to the repository.
+The source code is hosted at [github.com/Kiran-0226/CodeMentor](https://github.com/Kiran-0226/CodeMentor). Download the current [Codexa AI VSIX](https://github.com/Kiran-0226/CodeMentor/raw/refs/heads/main/codexa-ai-0.0.1.vsix) to install it directly. To build a new version, run `npm run package`; upload the generated `.vsix` through the Visual Studio Marketplace publisher portal or commit it to the repository.
 
 Publishing to the Visual Studio Marketplace requires a registered Marketplace publisher and an access token. The VSIX can also be installed locally without publishing.
 
