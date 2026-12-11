@@ -177,13 +177,13 @@ async function describeApiError(response: Response): Promise<string> {
 	}
 	const detail = message.toLowerCase();
 	if (/api.?key|credential/.test(detail) && /(invalid|not valid|expired|revoked|missing)/.test(detail)) {
-		return 'Gemini did not accept the configured API key. Check CODEMENTOR_GEMINI_API_KEY in the project .env file.';
+		return 'Gemini did not accept the configured API key. Run “CodeMentor: Set Gemini API Key” to check or replace it.';
 	}
 	if (response.status === 400) {
 		return 'Gemini rejected the request. Check that the model ID in CodeMentor settings is available to your API key.';
 	}
 	if (response.status === 401) {
-		return 'Gemini did not accept the configured API key. Check CODEMENTOR_GEMINI_API_KEY in the project .env file.';
+		return 'Gemini did not accept the configured API key. Run “CodeMentor: Set Gemini API Key” to check or replace it.';
 	}
 	if (response.status === 403) {
 		return 'Gemini denied access. Check the API key restrictions and confirm the Gemini API is enabled for its project.';

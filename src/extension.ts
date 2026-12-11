@@ -10,6 +10,9 @@ let analysisInProgress = false;
 
 export function activate(context: vscode.ExtensionContext): void {
 	dotenv.config({ path: path.join(context.extensionPath, '.env'), override: true, quiet: true });
+	if (!context.globalState.get<boolean>('apiKeyPromptShown')) {
+		void context.globalState.update('apiKeyPromptShown', true).then(() => promptForApiKey(context, false));
+	}
 	const output = vscode.window.createOutputChannel('CodeMentor');
 	const analyzeStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
 	analyzeStatus.command = 'codementor.analyzeSelection';
@@ -46,6 +49,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	);
 
 	context.subscriptions.push(
+		vscode.commands.registerCommand('codementor.setApiKey', async () => promptForApiKey(context, true)),
 		vscode.commands.registerCommand('codementor.toggleLiveAnalysis', async () => {
 			const config = vscode.workspace.getConfiguration('codementor');
 			const enabled = !config.get<boolean>('liveAnalysis', false);
@@ -106,9 +110,9 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		return;
 	}
 
-	const apiKey = process.env.CODEMENTOR_GEMINI_API_KEY?.trim();
+	const apiKey = (await context.secrets.get('codementor.geminiApiKey'))?.trim() || process.env.CODEMENTOR_GEMINI_API_KEY?.trim();
 	if (!apiKey) {
-		const message = 'CodeMentor is not configured. Set CODEMENTOR_GEMINI_API_KEY in the project .env file, then restart the Extension Development Host.';
+		const message = 'CodeMentor needs a Gemini API key. Run “CodeMentor: Set Gemini API Key” from the Command Palette.';
 		if (live) output.appendLine(message);
 		else void vscode.window.showErrorMessage(message);
 		return;
@@ -169,6 +173,24 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 	} finally {
 		analysisInProgress = false;
 	}
+}
+
+async function promptForApiKey(context: vscode.ExtensionContext, allowCancel: boolean): Promise<void> {
+	const currentKey = await context.secrets.get('codementor.geminiApiKey');
+	const input = await vscode.window.showInputBox({
+		title: 'Set CodeMentor Gemini API Key',
+		prompt: 'Create or copy a key from Google AI Studio. CodeMentor stores it securely in VS Code.',
+		placeHolder: 'Paste your Gemini API key',
+		password: true,
+		ignoreFocusOut: true,
+		validateInput: value => value.trim() ? undefined : 'Enter a Gemini API key.',
+		...(allowCancel ? {} : { value: currentKey ?? '' })
+	});
+	if (input === undefined) return;
+	const apiKey = input.trim();
+	if (!apiKey) return;
+	await context.secrets.store('codementor.geminiApiKey', apiKey);
+	void vscode.window.showInformationMessage('CodeMentor Gemini API key saved securely.');
 }
 
 export function deactivate(): void {}

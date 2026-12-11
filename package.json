@@ -1,9 +1,9 @@
 {
-  "name": "code-notebook-ai",
-  "displayName": "Code Notebook AI",
+  "name": "codementor",
+  "displayName": "CodeMentor",
   "description": "Understand your code and explore better alternatives with Gemini.",
   "version": "0.0.1",
-  "publisher": "KIRANGOWDAD",
+  "publisher": "kiran0226",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -11,9 +11,11 @@
     "Other"
   ],
   "activationEvents": [
+	"onStartupFinished",
     "onCommand:codementor.analyzeSelection",
     "onCommand:codementor.toggleLiveAnalysis",
-    "onCommand:codementor.setLearningLevel"
+	"onCommand:codementor.setLearningLevel",
+	"onCommand:codementor.setApiKey"
   ],
   "keybindings": [
     {
@@ -37,6 +39,10 @@
       {
         "command": "codementor.setLearningLevel",
         "title": "CodeMentor: Set Learning Level"
+      },
+      {
+        "command": "codementor.setApiKey",
+        "title": "CodeMentor: Set Gemini API Key"
       }
     ],
     "menus": {

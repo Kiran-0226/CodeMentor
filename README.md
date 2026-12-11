@@ -24,7 +24,7 @@ CodeMentor is a VS Code extension that explains selected code and suggests a bet
 
 1. Install dependencies: `npm install`.
 2. Open this folder in VS Code and press `F5` to launch the Extension Development Host.
-3. Add your key to `.env` in this folder: `CODEMENTOR_GEMINI_API_KEY=your-key`. The `.env` file is ignored by Git. You can also copy `.env.example` and replace its placeholder. Restart the Extension Development Host after changing the key. If `.env` is absent, CodeMentor falls back to `CODEMENTOR_GEMINI_API_KEY` from the VS Code process environment.
+3. When CodeMentor starts for the first time, it asks for your Gemini API key. Create a key in [Google AI Studio](https://aistudio.google.com/app/apikey), paste it into the prompt, and CodeMentor saves it in VS Code's secure secret storage. The key is stored for your VS Code profile and works in your open projects. If you dismiss the prompt, open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **CodeMentor: Set Gemini API Key**. Run that command again any time you need to replace the key.
 4. Select code and use the **CodeMentor** status bar action, press `Ctrl+Alt+M` (`Cmd+Option+M` on macOS), right-click and choose **CodeMentor: Explain and Improve Selection**, or run it from the Command Palette.
 5. Review the explanation and suggestion. Choose **Replace selection** only when you want to apply it.
 6. To enable automatic analysis after edits, run **CodeMentor: Toggle Live Analysis**. It is off by default; when enabled, only the selected code is sent to Gemini after you pause typing.
@@ -46,7 +46,7 @@ The flowchart and complexity values are Gemini estimates based on the selected c
 | `codementor.liveAnalysis` | `false` | Automatically analyze selected code after edits; toggle with the CodeMentor command |
 | `codementor.learningLevel` | `beginner` | Explanation depth: `beginner`, `intermediate`, or `advanced` |
 
-To rotate the key, update `CODEMENTOR_GEMINI_API_KEY` in `.env` and restart the Extension Development Host. If a model is retired or unavailable to your account, change `codementor.geminiModel` or `codementor.fallbackGeminiModel` in VS Code Settings.
+To replace the key, run **CodeMentor: Set Gemini API Key** from the Command Palette. For development, CodeMentor also accepts `CODEMENTOR_GEMINI_API_KEY` from the VS Code process environment or a local `.env` file when no key has been saved in VS Code. If a model is retired or unavailable to your account, change `codementor.geminiModel` or `codementor.fallbackGeminiModel` in VS Code Settings.
 
 If Gemini returns HTTP 429, CodeMentor now shows Google's error detail when available. Check the usage and rate limits for the Google AI Studio project that owns the key. Creating another key in the same project does not reset that project's quota; a different key only helps if it belongs to a project with available quota. If live analysis is enabled, turn it off while troubleshooting to avoid requests after edits.
 
