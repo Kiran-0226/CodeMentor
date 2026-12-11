@@ -50,7 +50,7 @@ export async function analyzeCode(options: AnalyzeCodeOptions): Promise<Analysis
 	};
 
 	const prompt = [
-		'You are Code Notebook AI, a careful programming tutor.',
+		'You are Codexa AI, a careful programming tutor.',
 		modeInstructions,
 		levelInstructions[learningLevel],
 		languageProfile.instructions,
@@ -177,19 +177,19 @@ async function describeApiError(response: Response): Promise<string> {
 	}
 	const detail = message.toLowerCase();
 	if (/api.?key|credential/.test(detail) && /(invalid|not valid|expired|revoked|missing)/.test(detail)) {
-		return 'Gemini did not accept the configured API key. Run “Code Notebook AI: Set Gemini API Key” to check or replace it.';
+		return 'Gemini did not accept the configured API key. Run “Codexa AI: Set Gemini API Key” to check or replace it.';
 	}
 	if (response.status === 400) {
-		return 'Gemini rejected the request. Check that the model ID in Code Notebook AI settings is available to your API key.';
+		return 'Gemini rejected the request. Check that the model ID in Codexa AI settings is available to your API key.';
 	}
 	if (response.status === 401) {
-		return 'Gemini did not accept the configured API key. Run “Code Notebook AI: Set Gemini API Key” to check or replace it.';
+		return 'Gemini did not accept the configured API key. Run “Codexa AI: Set Gemini API Key” to check or replace it.';
 	}
 	if (response.status === 403) {
 		return 'Gemini denied access. Check the API key restrictions and confirm the Gemini API is enabled for its project.';
 	}
 	if (response.status === 404) {
-		return 'Gemini could not find this model. Check the model ID in Code Notebook AI settings.';
+		return 'Gemini could not find this model. Check the model ID in Codexa AI settings.';
 	}
 	if (response.status === 429) {
 		const diagnostic = message.replace(/\s+/g, ' ').trim().slice(0, 500);

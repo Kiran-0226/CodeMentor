@@ -1,6 +1,6 @@
 {
   "name": "code-notebook-ai",
-  "displayName": "Code Notebook AI",
+  "displayName": "Codexa AI",
   "description": "Understand your code and explore better alternatives with Gemini.",
   "version": "0.0.1",
   "publisher": "KIRANGOWDAD",
@@ -30,19 +30,19 @@
     "commands": [
       {
         "command": "codementor.analyzeSelection",
-        "title": "Code Notebook AI: Explain and Improve Selection"
+        "title": "Codexa AI: Explain and Improve Selection"
       },
       {
         "command": "codementor.toggleLiveAnalysis",
-        "title": "Code Notebook AI: Toggle Live Analysis"
+        "title": "Codexa AI: Toggle Live Analysis"
       },
       {
         "command": "codementor.setLearningLevel",
-        "title": "Code Notebook AI: Set Learning Level"
+        "title": "Codexa AI: Set Learning Level"
       },
       {
         "command": "codementor.setApiKey",
-        "title": "Code Notebook AI: Set Gemini API Key"
+        "title": "Codexa AI: Set Gemini API Key"
       }
     ],
     "menus": {
@@ -55,7 +55,7 @@
       ]
     },
     "configuration": {
-      "title": "Code Notebook AI",
+      "title": "Codexa AI",
       "properties": {
         "codementor.analysisMode": {
           "type": "string",
@@ -65,7 +65,7 @@
             "improve"
           ],
           "default": "both",
-          "description": "Choose whether Code Notebook AI explains code, suggests improvements, or does both."
+          "description": "Choose whether Codexa AI explains code, suggests improvements, or does both."
         },
         "codementor.geminiModel": {
           "type": "string",
