@@ -61,7 +61,7 @@ The package command creates a `.vsix` file. Install it in VS Code with **Extensi
 
 ## GitHub and Marketplace
 
-The source code is hosted at [github.com/Kiran-0226/CodeMentor](https://github.com/Kiran-0226/CodeMentor). To publish a new VSIX version, build it with `npm run package`, then upload the generated `.vsix` through the Visual Studio Marketplace publisher portal. VSIX files are excluded from the Git repository.
+The source code is hosted at [github.com/Kiran-0226/CodeMentor](https://github.com/Kiran-0226/CodeMentor). Download the current [CodeMentor VSIX](https://github.com/Kiran-0226/CodeMentor/raw/refs/heads/main/codementor-0.0.1.vsix) to install it directly. To build a new version, run `npm run package`; upload the generated `.vsix` through the Visual Studio Marketplace publisher portal or commit it to the repository.
 
 Publishing to the Visual Studio Marketplace requires a registered Marketplace publisher and an access token. The VSIX can also be installed locally without publishing.
 
