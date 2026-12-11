@@ -28,7 +28,7 @@ export function showAnalysis(context: vscode.ExtensionContext, result: AnalysisR
 function createPanel(context: vscode.ExtensionContext): vscode.WebviewPanel {
 	const panel = vscode.window.createWebviewPanel(
 		'codementor.analysis',
-		'CodeMentor Analysis',
+		'Code Notebook AI Analysis',
 		vscode.ViewColumn.Beside,
 		{ enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [] }
 	);
@@ -111,7 +111,7 @@ function getHtml(nonce: string, title: string): string {
   </style>
 </head>
 <body>
-  <h1>CodeMentor</h1>
+  <h1>Code Notebook AI</h1>
   <p id="sourceInfo" class="subtle"></p>
   <section id="explanationSection" class="panel">
     <h2>What this code does</h2>

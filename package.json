@@ -1,6 +1,6 @@
 {
-  "name": "codementor",
-  "displayName": "CodeMentor",
+  "name": "code-notebook-ai",
+  "displayName": "Code Notebook AI",
   "description": "Understand your code and explore better alternatives with Gemini.",
   "version": "0.0.1",
   "publisher": "KIRANGOWDAD",
@@ -30,19 +30,19 @@
     "commands": [
       {
         "command": "codementor.analyzeSelection",
-        "title": "CodeMentor: Explain and Improve Selection"
+        "title": "Code Notebook AI: Explain and Improve Selection"
       },
       {
         "command": "codementor.toggleLiveAnalysis",
-        "title": "CodeMentor: Toggle Live Analysis"
+        "title": "Code Notebook AI: Toggle Live Analysis"
       },
       {
         "command": "codementor.setLearningLevel",
-        "title": "CodeMentor: Set Learning Level"
+        "title": "Code Notebook AI: Set Learning Level"
       },
       {
         "command": "codementor.setApiKey",
-        "title": "CodeMentor: Set Gemini API Key"
+        "title": "Code Notebook AI: Set Gemini API Key"
       }
     ],
     "menus": {
@@ -55,7 +55,7 @@
       ]
     },
     "configuration": {
-      "title": "CodeMentor",
+      "title": "Code Notebook AI",
       "properties": {
         "codementor.analysisMode": {
           "type": "string",
@@ -65,7 +65,7 @@
             "improve"
           ],
           "default": "both",
-          "description": "Choose whether CodeMentor explains code, suggests improvements, or does both."
+          "description": "Choose whether Code Notebook AI explains code, suggests improvements, or does both."
         },
         "codementor.geminiModel": {
           "type": "string",

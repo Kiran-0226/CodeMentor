@@ -1,4 +1,4 @@
-﻿import * as vscode from 'vscode';
+import * as vscode from 'vscode';
 import * as path from 'path';
 import * as dotenv from 'dotenv';
 import { analyzeCode, LearningLevel } from './gemini';
@@ -13,7 +13,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	if (!context.globalState.get<boolean>('apiKeyPromptShown')) {
 		void context.globalState.update('apiKeyPromptShown', true).then(() => promptForApiKey(context, false));
 	}
-	const output = vscode.window.createOutputChannel('CodeMentor');
+	const output = vscode.window.createOutputChannel('Code Notebook AI');
 	const analyzeStatus = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
 	analyzeStatus.command = 'codementor.analyzeSelection';
 	context.subscriptions.push(output, analyzeStatus);
@@ -25,7 +25,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	const updateAnalyzeStatus = (editor: vscode.TextEditor | undefined): void => {
 		analyzeStatus.tooltip = liveEnabled()
 			? 'Explain and improve selected code. Live analysis is enabled (Ctrl+Alt+M).'
-			: 'Explain and improve selected code (Ctrl+Alt+M). Enable live analysis in CodeMentor settings.';
+			: 'Explain and improve selected code (Ctrl+Alt+M). Enable live analysis in Code Notebook AI settings.';
 		if (editor && !editor.selection.isEmpty) analyzeStatus.show();
 		else analyzeStatus.hide();
 	};
@@ -66,11 +66,11 @@ export function activate(context: vscode.ExtensionContext): void {
 				{ label: 'Intermediate', description: 'Technical detail with key concepts explained', value: 'intermediate' },
 				{ label: 'Advanced', description: 'Concise analysis of trade-offs and edge cases', value: 'advanced' }
 			];
-			const selected = await vscode.window.showQuickPick(options, { placeHolder: 'Choose CodeMentor explanation level' });
+			const selected = await vscode.window.showQuickPick(options, { placeHolder: 'Choose Code Notebook AI explanation level' });
 			if (!selected) return;
 			const target = vscode.workspace.workspaceFolders?.length ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
 			await vscode.workspace.getConfiguration('codementor').update('learningLevel', selected.value, target);
-			void vscode.window.showInformationMessage(`CodeMentor learning level set to ${selected.label}.`);
+			void vscode.window.showInformationMessage(`Code Notebook AI learning level set to ${selected.label}.`);
 		}),
 		vscode.commands.registerCommand('codementor.analyzeSelection', async () => {
 			const editor = vscode.window.activeTextEditor;
@@ -98,7 +98,7 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 	const selection = editor.selection;
 	const code = editor.document.getText(selection);
 	if (!code.trim()) {
-		if (!live) void vscode.window.showWarningMessage('Select code first, then run CodeMentor.');
+		if (!live) void vscode.window.showWarningMessage('Select code first, then run Code Notebook AI.');
 		return;
 	}
 	if (code.length > MAX_CODE_LENGTH) {
@@ -106,13 +106,13 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		return;
 	}
 	if (analysisInProgress) {
-		if (!live) void vscode.window.showInformationMessage('CodeMentor is already analyzing a selection. Wait for it to finish before starting another analysis.');
+		if (!live) void vscode.window.showInformationMessage('Code Notebook AI is already analyzing a selection. Wait for it to finish before starting another analysis.');
 		return;
 	}
 
 	const apiKey = (await context.secrets.get('codementor.geminiApiKey'))?.trim() || process.env.CODEMENTOR_GEMINI_API_KEY?.trim();
 	if (!apiKey) {
-		const message = 'CodeMentor needs a Gemini API key. Run “CodeMentor: Set Gemini API Key” from the Command Palette.';
+		const message = 'Code Notebook AI needs a Gemini API key. Run “Code Notebook AI: Set Gemini API Key” from the Command Palette.';
 		if (live) output.appendLine(message);
 		else void vscode.window.showErrorMessage(message);
 		return;
@@ -144,7 +144,7 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		const result = live
 			? await run()
 			: await vscode.window.withProgress(
-				{ location: vscode.ProgressLocation.Notification, title: 'CodeMentor is analyzing your selection…', cancellable: false },
+				{ location: vscode.ProgressLocation.Notification, title: 'Code Notebook AI is analyzing your selection…', cancellable: false },
 				run
 			);
 		if (!stillCurrent()) return;
@@ -153,7 +153,7 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 			apply: async replacement => {
 				const document = await vscode.workspace.openTextDocument(uri);
 				if (document.version !== originalVersion || document.getText(originalSelection) !== code) {
-					void vscode.window.showWarningMessage('The source changed after analysis. Run CodeMentor again before applying this suggestion.');
+					void vscode.window.showWarningMessage('The source changed after analysis. Run Code Notebook AI again before applying this suggestion.');
 					return false;
 				}
 				const targetEditor = vscode.window.visibleTextEditors.find(item => item.document.uri.toString() === uri.toString());
@@ -162,14 +162,14 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 					return false;
 				}
 				const applied = await targetEditor.edit(edit => edit.replace(originalSelection, replacement));
-				if (applied) void vscode.window.showInformationMessage('CodeMentor suggestion applied.');
+				if (applied) void vscode.window.showInformationMessage('Code Notebook AI suggestion applied.');
 				return applied;
 			}
 		});
 	} catch (error) {
 		const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
 		if (live) output.appendLine(`Live analysis failed: ${message}`);
-		else void vscode.window.showErrorMessage(`CodeMentor: ${message}`);
+		else void vscode.window.showErrorMessage(`Code Notebook AI: ${message}`);
 	} finally {
 		analysisInProgress = false;
 	}
@@ -178,8 +178,8 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 async function promptForApiKey(context: vscode.ExtensionContext, allowCancel: boolean): Promise<void> {
 	const currentKey = await context.secrets.get('codementor.geminiApiKey');
 	const input = await vscode.window.showInputBox({
-		title: 'Set CodeMentor Gemini API Key',
-		prompt: 'Create or copy a key from Google AI Studio. CodeMentor stores it securely in VS Code.',
+		title: 'Set Code Notebook AI Gemini API Key',
+		prompt: 'Create or copy a key from Google AI Studio. Code Notebook AI stores it securely in VS Code.',
 		placeHolder: 'Paste your Gemini API key',
 		password: true,
 		ignoreFocusOut: true,
@@ -190,7 +190,7 @@ async function promptForApiKey(context: vscode.ExtensionContext, allowCancel: bo
 	const apiKey = input.trim();
 	if (!apiKey) return;
 	await context.secrets.store('codementor.geminiApiKey', apiKey);
-	void vscode.window.showInformationMessage('CodeMentor Gemini API key saved securely.');
+	void vscode.window.showInformationMessage('Code Notebook AI Gemini API key saved securely.');
 }
 
 export function deactivate(): void {}
