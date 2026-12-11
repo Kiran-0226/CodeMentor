@@ -1,6 +1,4 @@
 import * as vscode from 'vscode';
-import * as path from 'path';
-import * as dotenv from 'dotenv';
 import { analyzeCode, LearningLevel } from './gemini';
 import { showAnalysis } from './analysisPanel';
 import { getLanguageProfile } from './languages/registry';
@@ -9,11 +7,10 @@ const MAX_CODE_LENGTH = 30_000;
 let analysisInProgress = false;
 
 export function activate(context: vscode.ExtensionContext): void {
-	dotenv.config({ path: path.join(context.extensionPath, '.env'), override: true, quiet: true });
 	// Do not remember that the prompt was shown: it can be dismissed, and a
 	// dismissed first-run prompt must be recoverable on the next activation.
 	void context.secrets.get('codementor.geminiApiKey').then(apiKey => {
-		if (!apiKey?.trim() && !process.env.CODEMENTOR_GEMINI_API_KEY?.trim()) {
+		if (!apiKey?.trim()) {
 			void promptForApiKey(context, false);
 		}
 	});
@@ -114,7 +111,7 @@ async function analyzeSelection(context: vscode.ExtensionContext, editor: vscode
 		return;
 	}
 
-	const apiKey = (await context.secrets.get('codementor.geminiApiKey'))?.trim() || process.env.CODEMENTOR_GEMINI_API_KEY?.trim();
+	const apiKey = (await context.secrets.get('codementor.geminiApiKey'))?.trim();
 	if (!apiKey) {
 		const message = 'Codexa AI needs a Gemini API key.';
 		if (live) output.appendLine(`${message} Run “Codexa AI: Set Gemini API Key” from the Command Palette.`);

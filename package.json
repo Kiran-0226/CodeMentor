@@ -2,7 +2,7 @@
   "name": "codexa-ai",
   "displayName": "Codexa AI",
   "description": "Understand your code and explore better alternatives with Gemini.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "KIRANGOWDAD",
   "engines": {
     "vscode": "^1.85.0"
@@ -116,9 +116,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Kiran-0226/CodeMentor.git"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10"
   },
   "allowScripts": {
     "@vscode/vsce-sign@2.1.0": true

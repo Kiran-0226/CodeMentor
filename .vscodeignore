@@ -9,5 +9,4 @@ tsconfig.json
 .vscodeignore
 .env
 .env.*
-!.env.example
 debug.log
