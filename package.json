@@ -2,7 +2,7 @@
   "name": "codexa-ai",
   "displayName": "Codexa AI",
   "description": "Understand your code and explore better alternatives with Gemini.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "KIRANGOWDAD",
   "engines": {
     "vscode": "^1.85.0"
