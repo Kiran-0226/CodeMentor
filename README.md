@@ -10,7 +10,7 @@ CodeMentor is a VS Code extension that explains selected code and suggests a bet
 - Copy suggested code or choose **Replace selection** to apply it.
 - Review a static data-flow diagram with AI-described data states at each step, and copy the explanation.
 - Choose beginner, intermediate, or advanced explanations.
-- Load a Gemini API key from a local `.env` file or the VS Code process environment.
+- Securely save a personal Gemini API key in VS Code SecretStorage, with environment variables available for development.
 - Analyze only the selected code; CodeMentor does not read or upload the rest of your file.
 - Optionally re-analyze selected code automatically after edits, with a short debounce.
 
@@ -30,7 +30,7 @@ CodeMentor is a VS Code extension that explains selected code and suggests a bet
 6. To enable automatic analysis after edits, run **CodeMentor: Toggle Live Analysis**. It is off by default; when enabled, only the selected code is sent to Gemini after you pause typing.
 7. Run **CodeMentor: Set Learning Level** to tailor explanations to your experience.
 
-The first request sends the selected text and its language identifier to Google’s Gemini API. The API key is read from `.env` (or, if that file is absent, the VS Code process environment) and sent to Google for authentication. Do not select secrets or code you are not allowed to send to an external AI service.
+The first request sends the selected text and its language identifier to Google's Gemini API. The key saved in VS Code SecretStorage is sent to Google for authentication. If no key has been saved, CodeMentor can use `CODEMENTOR_GEMINI_API_KEY` from the VS Code process environment or a local `.env` file for development. Do not select secrets or code you are not allowed to send to an external AI service.
 
 For a shared key in a publicly distributed extension, use a backend proxy that holds the key server-side. Environment variables work for a centrally managed VS Code installation or development host, but users who control their own VS Code process can inspect its environment. Never put a private Gemini key in the extension source or package.
 
@@ -61,14 +61,9 @@ The package command creates a `.vsix` file. Install it in VS Code with **Extensi
 
 ## GitHub and Marketplace
 
-The project has a local Git repository. Create an empty GitHub repository named `CodeMentor` and connect it with:
+The source code is hosted at [github.com/Kiran-0226/CodeMentor](https://github.com/Kiran-0226/CodeMentor). To publish a new VSIX version, build it with `npm run package`, then upload the generated `.vsix` through the Visual Studio Marketplace publisher portal. VSIX files are excluded from the Git repository.
 
-```sh
-git remote add origin https://github.com/YOUR_USERNAME/CodeMentor.git
-git push -u origin main
-```
-
-Publishing to the Visual Studio Marketplace requires a registered Marketplace publisher and an access token. The VSIX can be installed locally without publishing.
+Publishing to the Visual Studio Marketplace requires a registered Marketplace publisher and an access token. The VSIX can also be installed locally without publishing.
 
 ## License
 
