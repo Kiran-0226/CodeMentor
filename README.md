@@ -25,7 +25,7 @@ Codexa AI is a VS Code extension that explains selected code and suggests a bett
 1. Install dependencies: `npm install`.
 2. Open this folder in VS Code and press `F5` to launch the Extension Development Host.
 3. When Codexa AI starts for the first time, it asks for your Gemini API key. Create a key in [Google AI Studio](https://aistudio.google.com/app/apikey), paste it into the prompt, and Codexa AI saves it in VS Code's secure secret storage. The key is stored for your VS Code profile and works in your open projects. If you dismiss the prompt, open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **Codexa AI: Set Gemini API Key**. Run that command again any time you need to replace the key.
-4. Select code and use the **Codexa AI** status bar action, press `Ctrl+Alt+M` (`Cmd+Option+M` on macOS), right-click and choose **Codexa AI: Explain and Improve Selection**, or run it from the Command Palette.
+4. Select code and run **Codexa AI: Analyze Selection** from the Command Palette or editor context menu, or press `Ctrl+Alt+M` (`Cmd+Option+M` on macOS).
 5. Review the explanation and suggestion. Choose **Replace selection** only when you want to apply it.
 6. To enable automatic analysis after edits, run **Codexa AI: Toggle Live Analysis**. It is off by default; when enabled, only the selected code is sent to Gemini after you pause typing.
 7. Run **Codexa AI: Set Learning Level** to tailor explanations to your experience.

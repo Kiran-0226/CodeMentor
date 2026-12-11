@@ -30,7 +30,7 @@
     "commands": [
       {
         "command": "codementor.analyzeSelection",
-        "title": "Codexa AI: Explain and Improve Selection"
+        "title": "Codexa AI: Analyze Selection"
       },
       {
         "command": "codementor.toggleLiveAnalysis",
