@@ -30,7 +30,7 @@ function createPanel(context: vscode.ExtensionContext): vscode.WebviewPanel {
 		'codementor.analysis',
 		'Codexa AI Analysis',
 		vscode.ViewColumn.Beside,
-		{ enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [] }
+		{ enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'media')] }
 	);
 	currentPanel = panel;
 	currentPanelReady = false;
@@ -61,7 +61,8 @@ function createPanel(context: vscode.ExtensionContext): vscode.WebviewPanel {
 		}
 	});
 	const nonce = createNonce();
-	panel.webview.html = getHtml(nonce, context.extension.packageJSON.displayName as string);
+	const iconUri = panel.webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'icon.png'));
+	panel.webview.html = getHtml(nonce, context.extension.packageJSON.displayName as string, iconUri.toString());
 	return panel;
 }
 
@@ -77,8 +78,8 @@ async function postCurrentAnalysis(panel: vscode.WebviewPanel): Promise<void> {
 	});
 }
 
-function getHtml(nonce: string, title: string): string {
-	const csp = `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';`;
+function getHtml(nonce: string, title: string, iconUri: string): string {
+	const csp = `default-src 'none'; img-src ${iconUri}; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';`;
 	return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -88,7 +89,9 @@ function getHtml(nonce: string, title: string): string {
   <title>${escapeHtml(title)} Analysis</title>
   <style nonce="${nonce}">
     body { padding: 0 20px 28px; color: var(--vscode-foreground); font-family: var(--vscode-font-family); line-height: 1.55; }
-    h1 { font-size: 1.45rem; margin: 18px 0 4px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+    .brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+    h1 { font-size: 1.45rem; margin: 0; }
     h2 { font-size: 1.05rem; margin: 22px 0 8px; }
     .subtle { color: var(--vscode-descriptionForeground); margin-top: 0; }
     .panel { border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 14px; margin: 10px 0; }
@@ -111,7 +114,7 @@ function getHtml(nonce: string, title: string): string {
   </style>
 </head>
 <body>
-  <h1>Codexa AI</h1>
+  <header class="brand"><img src="${escapeHtml(iconUri)}" alt="Codexa AI emblem"><h1>Codexa AI</h1></header>
   <p id="sourceInfo" class="subtle"></p>
   <section id="explanationSection" class="panel">
     <h2>What this code does</h2>

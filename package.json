@@ -2,7 +2,8 @@
   "name": "codexa-ai",
   "displayName": "Codexa AI",
   "description": "Understand your code and explore better alternatives with Gemini.",
-  "version": "0.0.3",
+  "icon": "icon.png",
+  "version": "0.0.4",
   "publisher": "KIRANGOWDAD",
   "engines": {
     "vscode": "^1.85.0"
@@ -27,6 +28,23 @@
   ],
   "main": "./out/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codexa-ai",
+          "title": "Codexa AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codexa-ai": [
+        {
+          "id": "codexa-ai.welcome",
+          "name": "Codexa AI"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "codementor.analyzeSelection",

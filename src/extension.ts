@@ -7,6 +7,10 @@ const MAX_CODE_LENGTH = 30_000;
 let analysisInProgress = false;
 
 export function activate(context: vscode.ExtensionContext): void {
+	context.subscriptions.push(vscode.window.registerTreeDataProvider('codexa-ai.welcome', {
+		getChildren: () => [new vscode.TreeItem('Select code to analyze with Codexa AI')],
+		getTreeItem: (item: vscode.TreeItem) => item
+	}));
 	// Do not remember that the prompt was shown: it can be dismissed, and a
 	// dismissed first-run prompt must be recoverable on the next activation.
 	void context.secrets.get('codementor.geminiApiKey').then(apiKey => {
